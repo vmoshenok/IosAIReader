@@ -1,0 +1,57 @@
+name: Build iPad Reader
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Select Xcode
+      run: sudo xcode-select -s /Applications/Xcode_16.app/Contents/Developer
+
+    - name: Show Xcode version
+      run: xcodebuild -version
+
+    - name: Build for iPad (no signing)
+      run: |
+        xcodebuild \
+          -project iPadReader.xcodeproj \
+          -scheme iPadReader \
+          -sdk iphoneos \
+          -configuration Release \
+          CODE_SIGN_IDENTITY="" \
+          CODE_SIGNING_REQUIRED=NO \
+          CODE_SIGNING_ALLOWED=NO \
+          DEVELOPMENT_TEAM="" \
+          archive \
+          -archivePath build/iPadReader.xcarchive
+
+    - name: Create IPA
+      run: |
+        mkdir -p build/Payload
+        cp -r build/iPadReader.xcarchive/Products/Applications/iPadReader.app build/Payload/
+        cd build
+        zip -r iPadReader.ipa Payload
+
+    - name: Upload IPA
+      uses: actions/upload-artifact@v4
+      with:
+        name: iPadReader-ipa
+        path: build/iPadReader.ipa
+        retention-days: 30
+
+    - name: Upload Archive
+      uses: actions/upload-artifact@v4
+      with:
+        name: iPadReader-archive
+        path: build/iPadReader.xcarchive
+        retention-days: 7
