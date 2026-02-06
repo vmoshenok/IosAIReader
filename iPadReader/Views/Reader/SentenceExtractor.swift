@@ -7,21 +7,13 @@ struct SentenceExtractor {
         in pageText: String,
         count: Int
     ) -> String {
-        let sentenceTerminators: CharacterSet = CharacterSet(charactersIn: ".!?\n")
-
         guard let wordRange = pageText.range(of: word, options: .caseInsensitive) else {
             return word
         }
 
-        let wordLocation = pageText.distance(from: pageText.startIndex, to: wordRange.lowerBound)
-
         // Find sentence boundaries
         var sentences: [(range: Range<String.Index>, text: String)] = []
         var currentStart = pageText.startIndex
-
-        let scanner = Scanner(string: pageText)
-        scanner.charactersToBeSkipped = nil
-        var lastEnd = pageText.startIndex
 
         // Split text into sentences
         var searchStart = pageText.startIndex

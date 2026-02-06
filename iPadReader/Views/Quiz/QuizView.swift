@@ -65,7 +65,7 @@ struct QuizView: View {
         VStack(spacing: 20) {
             Image(systemName: "brain.head.profile")
                 .font(.system(size: 64))
-                .foregroundStyle(.accentColor)
+                .foregroundStyle(Color.accentColor)
 
             Text("Vocabulary Quiz")
                 .font(.title)
@@ -107,7 +107,7 @@ struct QuizView: View {
                 Spacer()
                 Text("Score: \(score)")
                     .font(.headline)
-                    .foregroundStyle(.accentColor)
+                    .foregroundStyle(Color.accentColor)
             }
             .padding(.horizontal)
 
@@ -188,7 +188,7 @@ struct QuizView: View {
 
             Text("\(score) / \(questions.count)")
                 .font(.system(size: 48, weight: .bold))
-                .foregroundStyle(.accentColor)
+                .foregroundStyle(Color.accentColor)
 
             Text(resultMessage)
                 .font(.title3)

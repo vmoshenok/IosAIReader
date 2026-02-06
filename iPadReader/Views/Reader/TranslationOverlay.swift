@@ -47,7 +47,7 @@ struct TranslationOverlay: View {
                             .fontWeight(.bold)
                         Text(result.wordTranslation)
                             .font(.title3)
-                            .foregroundStyle(.accentColor)
+                            .foregroundStyle(Color.accentColor)
                     }
 
                     Divider()
@@ -63,7 +63,7 @@ struct TranslationOverlay: View {
                             .foregroundStyle(.secondary)
                         Text(result.sentenceTranslation)
                             .font(.subheadline)
-                            .foregroundStyle(.accentColor)
+                            .foregroundStyle(Color.accentColor)
                     }
 
                     // Detected language

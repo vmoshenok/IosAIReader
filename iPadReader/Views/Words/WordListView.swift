@@ -145,7 +145,7 @@ struct WordRow: View {
 
             Text(word.translation)
                 .font(.subheadline)
-                .foregroundStyle(.accentColor)
+                .foregroundStyle(Color.accentColor)
 
             Text(word.originalSentence)
                 .font(.caption)

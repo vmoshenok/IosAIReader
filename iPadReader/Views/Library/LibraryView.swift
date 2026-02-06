@@ -64,7 +64,7 @@ struct LibraryView: View {
                     HStack(spacing: 12) {
                         Image(systemName: "doc.fill")
                             .font(.title2)
-                            .foregroundStyle(.accentColor)
+                            .foregroundStyle(Color.accentColor)
                         VStack(alignment: .leading) {
                             Text(url.lastPathComponent)
                                 .font(.body)
